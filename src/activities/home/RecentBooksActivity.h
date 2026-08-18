@@ -25,6 +25,9 @@ class RecentBooksActivity final : public UiListActivity {
   void drawFooter() override;
 
   std::vector<RecentBook> recentBooks;
+  // Persistent subtitle strings (author + reading percentage). ListItem stores
+  // const char* pointers into these strings, so they must outlive rowItems.
+  std::vector<std::string> rowSubtitles;
   // Row buffer, built in loadRecentBooks() (not buildScreen(), which reuses
   // it on every repaint instead of rebuilding a ListItem vector per render).
   std::vector<freeink::ui::ListItem> rowItems;
